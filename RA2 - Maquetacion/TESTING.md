@@ -28,7 +28,7 @@
 
 ![Chrome - pestaña Network](testing-chrome_Status200.png)
 
-*Google Chrome, pestaña Network: vídeo `corporativo.webm` en reproducción y audio `pista-acuario.ogg` cargados (estado 206).*
+*Google Chrome, pestaña Network: imágenes `.webp` (estado 200), vídeo `corporativo.webm` y audio `pista-acuario.ogg` (estado 206).*
 
 ![Firefox - pestaña Red](testing-firefox_Status200.png)
 
@@ -38,7 +38,7 @@
 
 | Prueba | Chrome | Firefox |
 |---|---|---|
-| Imágenes `<picture>` (WebP) | ✅ | ✅ 200 |
+| Imágenes `<picture>` (WebP) | ✅ 200 | ✅ 200 |
 | Vídeo WebM | ✅ 206 | ✅ 206 |
 | Audio OGG (Play/Stop en cabecera) | ✅ 206 | ✅ 206 |
 | Responsive (iPhone 16 Pro Max / Pixel 10) | ✅ | — |
