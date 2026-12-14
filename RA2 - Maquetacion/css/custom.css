@@ -109,6 +109,26 @@ html, body {
   transform: scale(1.08);
 }
 
+.card-producto picture,
+.list-group picture {
+  display: block;
+}
+
+.card-producto picture {
+  text-align: center;
+}
+
+.video-vertical {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(560px, 75vh);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin-inline: auto;
+  background: #000;
+}
+
 .card-producto {
   background-color: #FFFFFF;
   border-radius: 8px;
@@ -194,7 +214,7 @@ html, body {
 [data-bs-theme=dark] #theme-toggle {
   border-color: #FFFFFF;
   color: #FFFFFF;
-}/*# sourceMappingURL=custom.css.map */
+}
 
 #miModal {
 border: none;
@@ -218,3 +238,102 @@ border: none;
 background: none;
 font-size: 1.2rem;
 }
+
+/* ================= AUDIO AMBIENTAL (cabecera) — scss/_multimedia.scss ================= */
+.audio-ambiente {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.audio-ambiente audio {
+  max-width: 220px;
+  height: 32px;
+}
+.audio-ambiente .btn-audio,
+.audio-ambiente .audio-eq {
+  display: none;
+}
+.audio-ambiente.is-enhanced {
+  padding: 0.2rem 0.35rem 0.2rem 0.6rem;
+  border: 1px solid #1A1A1A;
+  border-radius: 50rem;
+}
+.audio-ambiente.is-enhanced .btn-audio,
+.audio-ambiente.is-enhanced .audio-eq {
+  display: inline-flex;
+}
+
+.btn-audio {
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1A1A1A;
+  font-size: 1rem;
+  transition: all 0.25s ease-in-out;
+}
+.btn-audio:hover:not(:disabled) {
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+}
+.btn-audio:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+.btn-audio:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.audio-eq {
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  margin-right: 0.25rem;
+}
+.audio-eq span {
+  width: 3px;
+  height: 4px;
+  background-color: #1A1A1A;
+  border-radius: 1px;
+  transition: height 0.2s ease;
+}
+
+.audio-ambiente.is-playing .audio-eq span {
+  animation: eq-bounce 0.9s ease-in-out infinite alternate;
+}
+.audio-ambiente.is-playing .audio-eq span:nth-child(2) { animation-delay: -0.3s; }
+.audio-ambiente.is-playing .audio-eq span:nth-child(3) { animation-delay: -0.6s; }
+.audio-ambiente.is-playing .audio-eq span:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes eq-bounce {
+  from { height: 3px; }
+  to { height: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-ambiente.is-playing .audio-eq span {
+    animation: none;
+    height: 10px;
+  }
+}
+
+[data-bs-theme="dark"] .audio-ambiente.is-enhanced {
+  border-color: #FFFFFF;
+}
+[data-bs-theme="dark"] .btn-audio {
+  color: #FFFFFF;
+}
+[data-bs-theme="dark"] .btn-audio:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+}
+[data-bs-theme="dark"] .audio-eq span {
+  background-color: #FFFFFF;
+}
+
+/*# sourceMappingURL=custom.css.map */

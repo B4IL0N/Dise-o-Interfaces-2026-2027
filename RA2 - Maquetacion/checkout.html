@@ -11,7 +11,7 @@
   <meta property="og:title" content="PZES Online - Tienda de Acuariofilia">
   <meta property="og:description" content="Proyecto RA2 de Maquetación (DAW) - Sass, Bootstrap 5.3 y JavaScript Vanilla.">
   <meta property="og:url" content="https://b4il0n.github.io/Dise-o-Interfaces-2026-2027/RA2%20Maquetacion/">
-  <meta property="og:image" content="https://b4il0n.github.io/Dise-o-Interfaces-2026-2027/RA2%20Maquetacion/assets/img/og-preview.png">
+  <meta property="og:image" content="https://b4il0n.github.io/Dise-o-Interfaces-2026-2027/RA2%20Maquetacion/src/media/img/og-preview.png">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
       <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-lg-start">
         
         <a href="index.html" class="d-flex align-items-center mb-2 mb-lg-0 text-decoration-none me-lg-4">
-          <img src="assets/img/pzesonlie-LOGO.svg" alt="Logo PZESOnline" class="logo-pzes logo-stroke-blanco ms-2" height="48">         
+          <img src="src/media/img/pzesonlie-LOGO.svg" alt="Logo PZESOnline" class="logo-pzes logo-stroke-blanco ms-2" height="48">         
         </a>
 
         <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
@@ -57,7 +57,10 @@
 
           <div class="dropdown text-end">
             <a href="#" class="d-block text-dark text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="assets/img/fotoPerfir.png" alt="Perfil" width="32" height="32" class="rounded-circle border border-white">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/fotoPerfir-320.webp 320w, src/media/img/fotoPerfir-640.webp 640w" sizes="32px">
+                <img src="src/media/img/fotoPerfir.png" alt="Perfil" width="32" height="32" class="rounded-circle border border-white">
+              </picture>
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow">
               <li><a class="dropdown-item" href="#">Mi Perfil</a></li>
@@ -95,7 +98,10 @@
               <ul class="list-group mb-3 shadow-sm">
                 <!-- Producto 1 -->
                 <li class="list-group-item d-flex gap-3 align-items-center py-3">
-                  <img src="assets/img/Chihiros.jpg" alt="Chihiros WRGB 2" class="item-thumb-box flex-shrink-0" width="72" height="72">
+                  <picture>
+                    <source type="image/webp" srcset="src/media/img/Chihiros-320.webp 320w, src/media/img/Chihiros-640.webp 640w" sizes="72px">
+                    <img src="src/media/img/Chihiros.jpg" alt="Chihiros WRGB 2" class="item-thumb-box flex-shrink-0" width="72" height="72">
+                  </picture>
                   <div class="flex-grow-1">
                     <span class="text-body-secondary small">Chihiros</span>
                     <h4 class="fs-6 fw-semibold mb-0">WRGB 2</h4>
@@ -106,7 +112,10 @@
 
                 <!-- Producto 2 -->
                 <li class="list-group-item d-flex gap-3 align-items-center py-3">
-                  <img src="assets/img/Kryoscape.jpg" alt="Urna Aquascape" class="item-thumb-box flex-shrink-0" width="72" height="72">
+                  <picture>
+                    <source type="image/webp" srcset="src/media/img/Kryoscape-320.webp 320w, src/media/img/Kryoscape-640.webp 640w" sizes="72px">
+                    <img src="src/media/img/Kryoscape.jpg" alt="Urna Aquascape" class="item-thumb-box flex-shrink-0" width="72" height="72">
+                  </picture>
                   <div class="flex-grow-1">
                     <span class="text-body-secondary small">Kryoscape</span>
                     <h4 class="fs-6 fw-semibold mb-0">Urna Aquascape 13L</h4>
@@ -298,6 +307,6 @@
 
   <!-- Scripts locales -->
   <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=2"></script>
 </body>
 </html>

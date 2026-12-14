@@ -1,0 +1,140 @@
+@import "variables";
+
+// ================= IMÁGENES RESPONSIVE (<picture>) =================
+.card-producto picture,
+.list-group picture {
+  display: block;
+}
+
+.card-producto picture {
+  text-align: center;
+}
+
+// ================= VÍDEO CORPORATIVO =================
+// El vídeo es vertical (720x1280): el visor usa su misma proporción 9:16
+// para que no aparezcan franjas negras a los lados.
+.video-vertical {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(560px, 75vh);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin-inline: auto;
+  background: #000;
+}
+
+// ================= AUDIO AMBIENTAL (cabecera) =================
+// Sin JavaScript se ve el <audio controls> nativo (fallback).
+// Con JavaScript se añade .is-enhanced: se oculta el reproductor nativo
+// y se muestran los botones PLAY / STOP personalizados.
+.audio-ambiente {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  audio {
+    max-width: 220px;
+    height: 32px;
+  }
+
+  .btn-audio,
+  .audio-eq {
+    display: none;
+  }
+
+  &.is-enhanced {
+    padding: 0.2rem 0.35rem 0.2rem 0.6rem;
+    border: 1px solid $pzes-dark;
+    border-radius: 50rem;
+
+    .btn-audio,
+    .audio-eq {
+      display: inline-flex;
+    }
+  }
+}
+
+.btn-audio {
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $pzes-dark;
+  font-size: 1rem;
+  transition: $transition-base;
+
+  &:hover:not(:disabled) {
+    background-color: $pzes-dark;
+    color: $pzes-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pzes-white;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+// Ecualizador animado: se mueve solo mientras suena la música
+.audio-eq {
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  margin-right: 0.25rem;
+
+  span {
+    width: 3px;
+    height: 4px;
+    background-color: $pzes-dark;
+    border-radius: 1px;
+    transition: height 0.2s ease;
+  }
+}
+
+.audio-ambiente.is-playing .audio-eq span {
+  animation: eq-bounce 0.9s ease-in-out infinite alternate;
+
+  &:nth-child(2) { animation-delay: -0.3s; }
+  &:nth-child(3) { animation-delay: -0.6s; }
+  &:nth-child(4) { animation-delay: -0.15s; }
+}
+
+@keyframes eq-bounce {
+  from { height: 3px; }
+  to   { height: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-ambiente.is-playing .audio-eq span {
+    animation: none;
+    height: 10px;
+  }
+}
+
+[data-bs-theme="dark"] {
+  .audio-ambiente.is-enhanced {
+    border-color: $pzes-white;
+  }
+
+  .btn-audio {
+    color: $pzes-white;
+
+    &:hover:not(:disabled) {
+      background-color: $pzes-white;
+      color: $pzes-dark;
+    }
+  }
+
+  .audio-eq span {
+    background-color: $pzes-white;
+  }
+}

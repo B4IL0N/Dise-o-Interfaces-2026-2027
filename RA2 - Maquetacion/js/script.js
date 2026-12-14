@@ -81,23 +81,69 @@ const modal = document.getElementById('miModal');
 const btnAbrir = document.getElementById('abrirModal');
 const btnCerrar = document.getElementById('cerrarModal');
 
-btnAbrir.addEventListener('click', (e) => {
-  e.preventDefault();
-  modal.showModal();
-});
+if (modal && btnAbrir && btnCerrar) {
+  btnAbrir.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.showModal();
+  });
 
-btnCerrar.addEventListener('click', () => {
-  modal.close();
-});
+  btnCerrar.addEventListener('click', () => {
+    modal.close();
+  });
 
-// Cerrar si hace clic fuera del contenido blanco
-modal.addEventListener('click', (e) => {
-  const rect = modal.getBoundingClientRect();
-  const clickFuera = (
-    e.clientX < rect.left ||
-    e.clientX > rect.right ||
-    e.clientY < rect.top ||
-    e.clientY > rect.bottom
-  );
-  if (clickFuera) modal.close();
-});
+  // Cerrar si hace clic fuera del contenido blanco
+  modal.addEventListener('click', (e) => {
+    const rect = modal.getBoundingClientRect();
+    const clickFuera = (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+    if (clickFuera) modal.close();
+  });
+}
+
+// === MÚSICA AMBIENTAL (PLAY / STOP en la cabecera) ===
+// Mejora progresiva: el HTML trae <audio controls>; si JS está activo,
+// se oculta el reproductor nativo y se usan los botones personalizados.
+const audioWrapper = document.getElementById("audio-ambiente");
+const pista = document.getElementById("pista-ambiente");
+const btnPlay = document.getElementById("audio-play");
+const btnStop = document.getElementById("audio-stop");
+
+if (audioWrapper && pista && btnPlay && btnStop) {
+  pista.controls = false;
+  pista.hidden = true;
+  pista.volume = 0.4; // volumen suave, es música de fondo
+  audioWrapper.classList.add("is-enhanced");
+
+  // La interfaz se sincroniza con los eventos reales del elemento <audio>
+  const actualizarUI = () => {
+    const sonando = !pista.paused;
+    audioWrapper.classList.toggle("is-playing", sonando);
+    btnPlay.disabled = sonando;
+    btnStop.disabled = !sonando;
+    // Accesibilidad: si el botón con el foco se desactiva, el foco pasa al otro
+    if (document.activeElement === document.body || document.activeElement?.disabled) {
+      (sonando ? btnStop : btnPlay).focus();
+    }
+  };
+
+  pista.addEventListener("play", actualizarUI);
+  pista.addEventListener("pause", actualizarUI);
+  pista.addEventListener("ended", actualizarUI);
+
+  btnPlay.addEventListener("click", () => {
+    // play() devuelve una promesa: si el navegador la rechaza, la UI se restaura
+    pista.play().catch((err) => {
+      console.warn("No se pudo reproducir el audio:", err);
+      actualizarUI();
+    });
+  });
+
+  btnStop.addEventListener("click", () => {
+    pista.pause();
+    pista.currentTime = 0; // STOP real: vuelve al inicio de la pista
+  });
+}

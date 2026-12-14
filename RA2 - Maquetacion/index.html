@@ -12,7 +12,7 @@
   <meta property="og:title" content="PZES Online - Tienda de Acuariofilia">
   <meta property="og:description" content="Proyecto RA2 de Maquetación (DAW) - Sass, Bootstrap 5.3 y JavaScript Vanilla.">
   <meta property="og:url" content="https://b4il0n.github.io/Dise-o-Interfaces-2026-2027/RA2%20Maquetacion/">
-  <meta property="og:image" content="https://b4il0n.github.io/Dise-o-Interfaces-2026-2027/RA2%20Maquetacion/assets/img/og-preview.png">
+  <meta property="og:image" content="https://b4il0n.github.io/Dise-o-Interfaces-2026-2027/RA2%20Maquetacion/src/media/img/og-preview.png">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
       <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-lg-start">
         
         <a href="index.html" class="d-flex align-items-center mb-2 mb-lg-0 text-decoration-none me-lg-4">
-          <img src="assets/img/pzesonlie-LOGO.svg" 
+          <img src="src/media/img/pzesonlie-LOGO.svg" 
                alt="Logo PZESOnline" 
                class="logo-pzes logo-stroke-blanco ms-2" 
                height="48">         
@@ -53,6 +53,24 @@
         </ul>
 
         <div class="d-flex align-items-center gap-2 gap-md-3">
+          <!-- Música ambiental: <audio> con OGG principal y MP3 de respaldo.
+               Sin JS se muestra el reproductor nativo (controls); con JS se
+               sustituye por los botones PLAY / STOP (ver script.js). -->
+          <div id="audio-ambiente" class="audio-ambiente" role="group" aria-label="Música ambiental">
+            <audio id="pista-ambiente" controls loop preload="none" aria-label="Pista ambiental de acuarios">
+              <source src="src/media/audio/pista-acuario.ogg" type="audio/ogg">
+              <source src="src/media/audio/pista-acuario.mp3" type="audio/mpeg">
+              Tu navegador no admite la reproducción de audio HTML5.
+            </audio>
+            <span class="audio-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <button type="button" id="audio-play" class="btn-audio" aria-label="Reproducir música ambiental" title="Play">
+              <i class="bi bi-play-fill" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="audio-stop" class="btn-audio" aria-label="Detener música ambiental" title="Stop" disabled>
+              <i class="bi bi-stop-fill" aria-hidden="true"></i>
+            </button>
+          </div>
+
           <!-- Botón de Modo Oscuro nativo compatible con script.js -->
           <button id="theme-toggle" type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3">
             Modo Oscuro
@@ -64,7 +82,10 @@
 
           <div class="dropdown text-end">
             <a href="#" class="d-block text-dark text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="assets/img/fotoPerfir.png" alt="Perfil" width="32" height="32" class="rounded-circle border border-white">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/fotoPerfir-320.webp 320w, src/media/img/fotoPerfir-640.webp 640w" sizes="32px">
+                <img src="src/media/img/fotoPerfir.png" alt="Perfil" width="32" height="32" class="rounded-circle border border-white">
+              </picture>
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow">
               <li><a class="dropdown-item" href="#contact-form">Iniciar sesión</a></li>
@@ -108,6 +129,18 @@
         <a href="#catalogo" class="btn btn-light btn-sm fw-semibold text-nowrap px-3 d-none d-sm-inline-block">Ver ofertas</a>
       </section>
 
+      <!-- CONTENIDO MULTIMEDIA -->
+      <section class="mb-5" aria-labelledby="multimedia-heading">
+        <header class="mb-3">
+          <h2 id="multimedia-heading" class="h4 fw-bold mb-0">Descubre PZES Online</h2>
+        </header>
+        <video class="video-vertical rounded-3 shadow-sm" width="720" height="1280" controls preload="metadata" aria-label="Vídeo corporativo de PZES Online">
+          <source src="src/media/video/corporativo.webm" type="video/webm">
+          <source src="src/media/video/corporativo.mp4" type="video/mp4">
+          Tu navegador no admite la reproducción de vídeo HTML5.
+        </video>
+      </section>
+
       <!-- SECCIÓN: TENDENCIA -->
       <section class="mb-5" aria-labelledby="tendencias-heading">
         <header class="d-flex align-items-center gap-2 mb-3">
@@ -118,56 +151,80 @@
         <ul class="list-unstyled d-flex gap-4 overflow-x-auto pb-3 text-center scrollbar-none mb-0">
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/anubia.jpg" alt="Planta Anubia" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/anubia-320.webp 320w, src/media/img/anubia-640.webp 640w" sizes="76px">
+                <img src="src/media/img/anubia.jpg" alt="Planta Anubia" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Anubia</figcaption>
             </figure>
           </li>
 
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/bucephalandra.jpg" alt="Planta Bucephalandra" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/bucephalandra-320.webp 320w, src/media/img/bucephalandra-640.webp 640w" sizes="76px">
+                <img src="src/media/img/bucephalandra.jpg" alt="Planta Bucephalandra" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Bucephalandra</figcaption>
             </figure>
           </li>
 
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/betta_black.jpg" alt="Pez Betta Black" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/betta_black-320.webp 320w, src/media/img/betta_black-640.webp 640w" sizes="76px">
+                <img src="src/media/img/betta_black.jpg" alt="Pez Betta Black" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Betta</figcaption>
             </figure>
           </li>
 
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/Oase_2.jpg" alt="Filtro Oase" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/Oase_2-320.webp 320w, src/media/img/Oase_2-640.webp 640w" sizes="76px">
+                <img src="src/media/img/Oase_2.jpg" alt="Filtro Oase" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Oase</figcaption>
             </figure>
           </li>
           
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/fluval_fx6.jpg" alt="Filtro Fluval FX6" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/fluval_fx6-320.webp 320w, src/media/img/fluval_fx6-640.webp 640w" sizes="76px">
+                <img src="src/media/img/fluval_fx6.jpg" alt="Filtro Fluval FX6" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Fluval</figcaption>
             </figure>
           </li>
 
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/Chihiros.jpg" alt="Pantalla Chihiros" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/Chihiros-320.webp 320w, src/media/img/Chihiros-640.webp 640w" sizes="76px">
+                <img src="src/media/img/Chihiros.jpg" alt="Pantalla Chihiros" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Chihiros</figcaption>
             </figure>
           </li>
 
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/Kryoscape.jpg" alt="Urna Kryoscape" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/Kryoscape-320.webp 320w, src/media/img/Kryoscape-640.webp 640w" sizes="76px">
+                <img src="src/media/img/Kryoscape.jpg" alt="Urna Kryoscape" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Kryoscape</figcaption>
             </figure>
           </li>
 
           <li class="flex-shrink-0">
             <figure class="d-flex flex-column align-items-center mb-0">
-              <img src="assets/img/betta-media-luna.jpg" alt="Pez Betta Media Luna" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/betta-media-luna-320.webp 320w, src/media/img/betta-media-luna-640.webp 640w" sizes="76px">
+                <img src="src/media/img/betta-media-luna.jpg" alt="Pez Betta Media Luna" class="rounded-circle mb-2 img-tendencia" width="76" height="76">
+              </picture>
               <figcaption class="small fw-medium">Betta</figcaption>
             </figure>
           </li>
@@ -186,7 +243,10 @@
           <!-- Producto 1 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/Chihiros_wrgII.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Pantalla LED Chihiros WRGB 2" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/Chihiros_wrgII-320.webp 320w, src/media/img/Chihiros_wrgII-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/Chihiros_wrgII.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Pantalla LED Chihiros WRGB 2" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Chihiros</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">WRGB 2</h3>
@@ -199,7 +259,10 @@
           <!-- Producto 2 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/Kryoscape.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Urna Aquascape Kryoscape 13L" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/Kryoscape-320.webp 320w, src/media/img/Kryoscape-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/Kryoscape.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Urna Aquascape Kryoscape 13L" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Kryoscape</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">Urna 13L</h3>
@@ -212,7 +275,10 @@
           <!-- Producto 3 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/fluval_fx6.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Filtro exterior Fluval FX6" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/fluval_fx6-320.webp 320w, src/media/img/fluval_fx6-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/fluval_fx6.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Filtro exterior Fluval FX6" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Fluval</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">FX6 Filtro</h3>
@@ -225,7 +291,10 @@
           <!-- Producto 4 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/anubia.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Maceta de planta viva Anubia" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/anubia-320.webp 320w, src/media/img/anubia-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/anubia.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Maceta de planta viva Anubia" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Maceta</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">Anubia</h3>
@@ -238,7 +307,10 @@
           <!-- Producto 5 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/bucephalandra.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Maceta de planta viva Bucephalandra" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/bucephalandra-320.webp 320w, src/media/img/bucephalandra-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/bucephalandra.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Maceta de planta viva Bucephalandra" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Maceta</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">Bucephalandra</h3>
@@ -251,7 +323,10 @@
           <!-- Producto 6 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/betta-cola-rosa.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Pez Betta HalfMoon" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/betta-cola-rosa-320.webp 320w, src/media/img/betta-cola-rosa-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/betta-cola-rosa.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Pez Betta HalfMoon" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Betta</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">HalfMoon</h3>
@@ -264,7 +339,10 @@
           <!-- Producto 7 -->
           <div class="col">
             <article class="card h-100 card-producto border-0 shadow-sm p-2 text-center" itemscope itemtype="https://schema.org/Product">
-              <img src="assets/img/Oase_2.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Filtro exterior Oase BioMaster 2" itemprop="image">
+              <picture>
+                <source type="image/webp" srcset="src/media/img/Oase_2-320.webp 320w, src/media/img/Oase_2-640.webp 640w" sizes="(max-width: 576px) 45vw, 160px">
+                <img src="src/media/img/Oase_2.jpg" class="card-img-top rounded-2 img-card-prod mx-auto" alt="Filtro exterior Oase BioMaster 2" itemprop="image">
+              </picture>
               <div class="card-body p-2 d-flex flex-column text-start">
                 <span class="text-body-secondary small" itemprop="brand">Oase</span>
                 <h3 class="h6 mb-1 text-truncate" itemprop="name">BioMaster 2</h3>
@@ -360,6 +438,6 @@
 
   <!-- Scripts locales -->
   <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=2"></script>
 </body>
 </html>

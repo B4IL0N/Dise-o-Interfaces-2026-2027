@@ -23,8 +23,15 @@ Si el repositorio tiene activado GitHub Pages sobre la rama `main`, la demo en v
 ## Estructura del Proyecto
 ```text
 PzesOnline/
-├── assets/
-│   └── img/           # Recursos visuales y logotipos
+├── media-bruto/       # Originales sin optimizar (solo para la tarea, no se usan en la web)
+│   ├── img/
+│   ├── audio/
+│   └── video/
+├── src/
+│   └── media/         # TODO lo multimedia que usa el HTML
+│       ├── img/       # Variantes WebP responsive + fallback JPG/PNG + logo SVG
+│       ├── audio/     # OGG principal y MP3 fallback
+│       └── video/     # WebM principal y MP4 fallback
 ├── css/
 │   ├── bootstrap.min.css
 │   └── style.css      # Archivo CSS generado por el compilador
@@ -40,4 +47,6 @@ PzesOnline/
 │   └── style.scss
 ├── index.html         # Página de inicio con catálogo y formulario de acceso
 ├── checkout.html      # Pantalla de carrito / proceso de pago
+├── LICENCIAS.md       # Origen y licencia de cada recurso multimedia
+cross-browser
 └── README.md
